@@ -1,0 +1,63 @@
+body {
+    margin: 0;
+    font-family: sans-serif;
+}
+
+/* 헤더 */
+.header {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+/* 배너 */
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+    background: #f5f6ff;
+}
+
+.cta-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 20px;
+    background: #5f51fa;
+    color: #fff;
+    text-decoration: none;
+}
+
+/* 카테고리 */
+.category-list {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    padding: 20px;
+}
+
+/* 트레이너 */
+.trainer-list {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.card {
+    width: 200px;
+    border: 1px solid #eee;
+    padding: 10px;
+}
+
+/* 후기 */
+.review {
+    text-align: center;
+    padding: 50px;
+}
+
+/* 푸터 */
+.footer {
+    text-align: center;
+    padding: 20px;
+    background: #222;
+    color: #fff;
+}

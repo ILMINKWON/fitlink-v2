@@ -1,0 +1,136 @@
+body {
+    margin: 0;
+    font-family: 'Noto Sans KR', sans-serif;
+}
+
+/* 전체 레이아웃 */
+.login-page {
+    display: flex;
+    height: 100vh;
+}
+
+/* 왼쪽 영역 */
+.login-left {
+    width: 50%;
+    transition: 0.3s;
+    background: linear-gradient(135deg, #5f51fa, #7b61ff);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px;
+}
+
+/* 브랜드 영역 */
+.brand {
+    max-width: 400px;
+}
+
+.brand h2 {
+    margin-top: 30px;
+    font-size: 28px;
+    font-weight: 700;
+    color: #fff;
+}
+
+.brand p {
+    margin-top: 20px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: rgba(255,255,255,0.8);
+}
+
+/* 로고 */
+.logo {
+    width: 400px;
+    height: auto;
+}
+
+/* 오른쪽 영역 */
+.login-right {
+    width: 50%;
+    transition: 0.3s;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 로그인 박스 */
+.login-box {
+    width: 350px;
+    background: #fff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.login-box h2 {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+.login-box button {
+    width: 100%;
+    padding: 12px;
+    background: #5f51fa;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.login-box button:hover {
+    background: #4a3fd1;
+}
+
+/* 링크 */
+.links {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.links a {
+    color: #666;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+/* 에러 */
+.error {
+    color: red;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+/* 토글 버튼 (항상 보이게) */
+.toggle-btn {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 999;
+    background: #5f51fa;
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* 🔥 토글 상태 (핵심) */
+.login-page.hide-left .login-left {
+    width: 0;
+    overflow: hidden;
+    display: none;
+}
+
+.login-page.hide-left .login-right {
+    width: 100%;
+}
