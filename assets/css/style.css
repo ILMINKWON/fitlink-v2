@@ -124,7 +124,6 @@ body {
     cursor: pointer;
 }
 
-/* 🔥 토글 상태 (핵심) */
 .login-page.hide-left .login-left {
     width: 0;
     overflow: hidden;
@@ -133,4 +132,9 @@ body {
 
 .login-page.hide-left .login-right {
     width: 100%;
+}
+
+.kakao-btn img {
+  width: 50px;
+  height: auto;
 }

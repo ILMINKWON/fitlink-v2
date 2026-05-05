@@ -49,10 +49,11 @@ $error = $_GET['error'] ?? '';
                 <span>|</span>
                 <a href="#">비밀번호 찾기</a>
             </div>
-            <div class="social-login">
-                <p>소셜 로그인</p>
+            <div class="social-login" style="text-align: center; margin-top: 20px;">
                 <div class="social-icons">
-                    <a href="#"><img src="/fitLink/assets/images/kakao.png" alt="카카오 로그인"></a>
+                    <a href="#" class="kakao-btn">
+                        <img src="/fitLink/assets/images/kakao.png" alt="카카오 로그인">
+                    </a>
                 </div>
         </div>
     </div>

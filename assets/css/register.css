@@ -54,3 +54,112 @@ body {
 .register-form button:hover {
     background: #4a3fd1;
 }
+
+.input-group {
+  display: flex;
+  gap: 8px;
+}
+
+.input-group input {
+  height: 48px;
+}
+
+.input-group button {
+  width: auto;
+  white-space: nowrap; /* 글자 줄바꿈 방지 */
+}
+
+.id-msg {
+  display: block;
+  font-size: 13px;
+  margin-top: -8px;
+  margin-bottom: 10px;
+}
+
+.id-msg.success {
+  color: green;
+}
+
+.id-msg.error {
+  color: red;
+}
+
+.pw-msg,
+.pw-confirm-msg {
+  display: block;
+  font-size: 13px;
+  margin-top: -8px;
+  margin-bottom: 10px;
+}
+
+.success {
+  color: green;
+}
+
+.error {
+  color: red;
+}
+
+.register-form select {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    background: #fff;
+}
+
+.checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.checkbox-group label {
+    font-size: 14px;
+    background: #f1f1f1;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.checkbox-group input {
+    margin-right: 5px;
+}
+
+.register-form select {
+    appearance: none;
+}
+
+.phone-group {
+    position: relative;
+}
+
+.phone-group input {
+    width: 100%;
+    padding: 14px;
+    padding-right: 90px;
+    height: 48px;
+    box-sizing: border-box;
+}
+
+.cert-btn {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    height: 32px;
+    padding: 0 12px;
+    font-size: 12px;
+
+    border-radius: 6px;
+    background: #6b5cff;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+
+    width: auto !important;
+}

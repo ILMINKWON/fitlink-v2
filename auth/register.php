@@ -3,36 +3,60 @@
     <link rel="stylesheet" href="/fitLink/assets/css/register.css">
 </head>
 
-<div class="register-page">
-    <form method="POST" action="register_process.php" class="register-form">
 
-        <h2>회원가입</h2>
+<body>
+    <div class="register-page">
+        <form method="POST" action="register_process.php" class="register-form">
 
-        <input type="text" name="user_id" placeholder="아이디" required>
-        <input type="password" name="password" placeholder="비밀번호" required>
+            <h2>회원가입</h2>
 
-        <input type="text" name="phone" placeholder="휴대폰번호 - 다날로 인증받기" required>
-        <input type="text" name="nickname" placeholder="닉네임" required>
+            <div class="form-group">
+                <input type="text" name="user_id" placeholder="아이디" required>
+                <small class="id-msg"></small>
+            </div>
 
-        <input type="date" name="birth" required>
+            <div class="form-group">
+                <input type="password" name="password" placeholder="비밀번호" required>
+                <small class="pw-msg"></small>
+            </div>
 
-        <select name="gender" required>
-            <option value="">성별 선택</option>
-            <option value="M">남자</option>
-            <option value="F">여자</option>
-        </select>
+            <div class="form-group">
+                <input type="password" name="confirm_password" placeholder="비밀번호 확인" required>
+                <small class="pw-confirm-msg"></small>
+            </div>
 
-        <select name="interest" required>
-            <option value="">관심 카테고리 선택</option>
-            <option value="posture">체형교정</option>
-            <option value="body_profile">바디프로필</option>
-            <option value="diet">다이어트</option>
-            <option value="bulk">체중 증가</option>
-            <option value="competition">대회 준비</option>
-            <option value="rehab">재활</option>
-        </select>
+           <div class="form-group phone-group">
+                <input type="text" name="phone" placeholder="휴대폰번호 - 다날 본인인증 통해서" readonly>
+                <button type="button" class="cert-btn">본인인증</button>
+            </div>
 
-        <button type="submit">회원가입</button>
+            <input type="text" name="nickname" placeholder="닉네임" required>
 
-    </form>
-</div>
+            <input type="date" name="birth" required>
+
+            <select name="gender" required>
+                <option value="">성별 선택</option>
+                <option value="M">남자</option>
+                <option value="F">여자</option>
+            </select>
+
+            <div class="form-group">
+                <label>관심 카테고리</label>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" name="interest[]" value="1"> 체형교정</label>
+                    <label><input type="checkbox" name="interest[]" value="2"> 바디프로필</label>
+                    <label><input type="checkbox" name="interest[]" value="3"> 다이어트</label>
+                    <label><input type="checkbox" name="interest[]" value="4"> 체중 증가</label>
+                    <label><input type="checkbox" name="interest[]" value="5"> 대회 준비</label>
+                    <label><input type="checkbox" name="interest[]" value="6"> 재활</label>
+                </div>
+            </div>
+
+            <button type="submit">회원가입</button>
+
+        </form>
+    </div>
+    <!-- <script src="https://cdn.iamport.kr/v1/iamport.js"></script> -->
+    <script src="https://cdn.portone.io/v2/browser-sdk.js"></script>
+    <script src="/fitLink/assets/js/register.js"></script>
+</body>
