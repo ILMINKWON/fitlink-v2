@@ -1,63 +1,239 @@
-body {
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap');
+
+*, *::before, *::after {
+    box-sizing: border-box;
     margin: 0;
-    font-family: sans-serif;
+    padding: 0;
+}
+
+body {
+    font-family: 'Noto Sans KR', sans-serif;
+    color: #1a1a2e;
+    background: #fff;
 }
 
 /* 헤더 */
 .header {
     display: flex;
     justify-content: space-between;
-    padding: 20px;
+    align-items: center;
+    padding: 0 40px;
+    height: 64px;
     border-bottom: 1px solid #eee;
+    position: sticky;
+    top: 0;
+    background: #fff;
+    z-index: 100;
 }
 
-/* 배너 */
+.logo {
+    font-size: 22px;
+    font-weight: 700;
+    color: #5f51fa;
+    letter-spacing: -0.5px;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.nav a {
+    text-decoration: none;
+    font-size: 15px;
+    color: #444;
+    font-weight: 500;
+}
+
+.nav-btn {
+    background: #5f51fa;
+    color: #fff !important;
+    padding: 8px 20px;
+    border-radius: 8px;
+    transition: background 0.2s;
+}
+
+.nav-btn:hover {
+    background: #4a3fd1;
+}
+
+.nav-user {
+    font-size: 15px;
+    color: #444;
+}
+
+/* 히어로 */
 .hero {
     text-align: center;
-    padding: 100px 20px;
-    background: #f5f6ff;
+    padding: 110px 20px;
+    background: linear-gradient(135deg, #5f51fa 0%, #7b61ff 60%, #a78bfa 100%);
+    color: #fff;
+}
+
+.hero h1 {
+    font-size: 44px;
+    font-weight: 700;
+    line-height: 1.35;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    font-size: 18px;
+    opacity: 0.88;
+    margin-bottom: 40px;
 }
 
 .cta-btn {
     display: inline-block;
-    margin-top: 20px;
-    padding: 12px 20px;
-    background: #5f51fa;
-    color: #fff;
+    padding: 16px 40px;
+    background: #fff;
+    color: #5f51fa;
     text-decoration: none;
+    border-radius: 50px;
+    font-size: 17px;
+    font-weight: 700;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.18);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.cta-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
 }
 
 /* 카테고리 */
-.category-list {
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    padding: 20px;
+.category {
+    padding: 80px 20px;
+    text-align: center;
 }
 
-/* 트레이너 */
+.category h2 {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 32px;
+}
+
+.category-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.category-list div {
+    padding: 12px 26px;
+    background: #f4f3ff;
+    color: #5f51fa;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.category-list div:hover {
+    background: #5f51fa;
+    color: #fff;
+}
+
+/* 추천 트레이너 */
+.trainer {
+    padding: 80px 20px;
+    background: #f9f9ff;
+    text-align: center;
+}
+
+.trainer h2 {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 32px;
+}
+
 .trainer-list {
     display: flex;
-    gap: 20px;
+    gap: 24px;
     justify-content: center;
+    flex-wrap: wrap;
 }
 
 .card {
-    width: 200px;
-    border: 1px solid #eee;
-    padding: 10px;
+    width: 220px;
+    background: #fff;
+    border-radius: 16px;
+    padding: 28px 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+}
+
+.card img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #e8e8f0;
+    margin-bottom: 14px;
+}
+
+.card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.card p {
+    font-size: 14px;
+    color: #888;
 }
 
 /* 후기 */
 .review {
+    padding: 80px 20px;
     text-align: center;
-    padding: 50px;
+}
+
+.review h2 {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 32px;
+}
+
+.review-list {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.review-list div {
+    background: #f4f3ff;
+    padding: 28px 36px;
+    border-radius: 16px;
+    font-size: 16px;
+    color: #333;
+    max-width: 300px;
+    line-height: 1.6;
+    font-style: italic;
 }
 
 /* 푸터 */
 .footer {
     text-align: center;
-    padding: 20px;
-    background: #222;
-    color: #fff;
+    padding: 28px 20px;
+    background: #1a1a2e;
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 14px;
 }
+
+/* 로고 */
+.logo {
+      text-decoration: none;
+      color: #5f51fa;
+  }
+

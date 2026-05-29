@@ -6,7 +6,7 @@
 
 <body>
     <div class="register-page">
-        <form method="POST" action="register_process.php" class="register-form">
+        <form method="POST" action="/fitLink/auth/register_process.php" class="register-form">
 
             <h2>회원가입</h2>
 
@@ -26,19 +26,32 @@
             </div>
 
            <div class="form-group phone-group">
-                <input type="text" name="phone" placeholder="휴대폰번호 - 다날 본인인증 통해서" readonly>
-                <button type="button" class="cert-btn">본인인증</button>
+                <input type="text" name="phone" placeholder="휴대폰번호" readonly>
+                <button type="button" class="cert-btn">본인인증</button>    
             </div>
 
-            <input type="text" name="nickname" placeholder="닉네임" required>
+            <div class="form-group">
+                <input type="text" name="name" placeholder="이름" readonly>
+            </div>
+            
+            <div class="form-group">
+                <select name="gender" readonly required>
+                    <option value="">성별</option>
+                    <option value="M">남자</option>
+                    <option value="F">여자</option>
+                </select>
+            </div>  
+           
 
-            <input type="date" name="birth" required>
+            <div class="form-group">
+                <input type="date" name="birth" required readonly>
+            </div>
 
-            <select name="gender" required>
-                <option value="">성별 선택</option>
-                <option value="M">남자</option>
-                <option value="F">여자</option>
-            </select>
+            <div class="form-group">
+                <input type="text" name="nickname" placeholder="닉네임" required>
+            </div>
+
+
 
             <div class="form-group">
                 <label>관심 카테고리</label>

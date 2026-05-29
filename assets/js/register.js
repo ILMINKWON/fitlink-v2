@@ -8,6 +8,7 @@ userIdInput.addEventListener('input', function() {
     if (userId.length < 4) {
         msg.textContent = '아이디는 4자 이상이어야 합니다.';
         msg.className = 'id-msg error';
+        return;
     } 
 
     fetch('/fitLink/ajax/check_id_ajax.php?user_id=' + userId)
@@ -79,8 +80,6 @@ document.querySelector('.cert-btn').addEventListener('click', function () {
     .then(res => res.json())
     .then(data => {
 
-        console.log("최종 data:", data);
-
         if (!data.success) {
             alert("인증 실패");
             return;
@@ -96,6 +95,10 @@ document.querySelector('.cert-btn').addEventListener('click', function () {
 
         if (data.gender) {
             document.querySelector('select[name="gender"]').value = data.gender;
+        }
+
+        if (data.name) {
+            document.querySelector('input[name="name"]').value = data.name;
         }
 
         document.querySelector('.cert-btn').innerText = "인증완료";

@@ -1,49 +1,43 @@
 <?php
-// session_start();
+session_start();
+$title = 'FitLink - 검증된 트레이너 예약 플랫폼';
 
-// if (!isset($_SESSION['user_id'])) {
-//     header("Location: /fitLink/auth/login.php");
-//     exit;
-// }
+
+$mb_id = $_SESSION['mb_id'] ?? null;
+$mb_nickname = $_SESSION['mb_nickname'] ?? null;
+$mb_name = $_SESSION['mb_name'] ?? null;
+
 ?>
 
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <title>FitLink</title>
+    <?php include __DIR__ . '/includes/head.php'; ?>
     <link rel="stylesheet" href="/fitLink/assets/css/main.css">
 </head>
 <body>
 
-<!-- ✅ 1. 헤더 -->
 <header class="header">
-    <div class="logo">FitLink</div>
-
-    <div class="nav">
-        <?php if(isset($_SESSION['user_id'])): ?>
-            <span><?= $_SESSION['user_id'] ?>님</span>
-            <a href="/fitLink/auth/logout.php">로그아웃</a>
+    <a href="/fitLink/index.php" class="logo">FitLink</a>
+    <nav class="nav">
+        <?php if ($mb_id): ?>
+            <span class="nav-user"><?= htmlspecialchars($mb_nickname) ?>님</span>
+            <a href="/fitLink/auth/logout.php" class="nav-btn">로그아웃</a>
         <?php else: ?>
             <a href="/fitLink/auth/login.php">로그인</a>
-            <a href="/fitLink/auth/register.php">회원가입</a>
+            <a href="/fitLink/auth/register.php" class="nav-btn">회원가입</a>
         <?php endif; ?>
-    </div>
+    </nav>
 </header>
 
-<!-- ✅ 2. 메인 배너 -->
 <section class="hero">
-    <h1>트레이너와 회원을 연결하는 플랫폼</h1>
-    <p>당신에게 맞는 PT를 찾아보세요</p>
-
-    <a href="/fitLink/pages/trainer_list.php" class="cta-btn">
-        트레이너 찾기
-    </a>
+    <h1>검증된 트레이너와<br>나를 연결하다</h1>
+    <p>내 위치 기반으로 가까운 검증 트레이너를 찾고, 무료 OT를 신청해보세요</p>
+    <a href="/fitLink/pages/trainer_map.php" class="cta-btn">트레이너 찾기</a>
 </section>
 
-<!-- ✅ 3. 카테고리 -->
 <section class="category">
     <h2>목표별 PT 찾기</h2>
-
     <div class="category-list">
         <div>체형교정</div>
         <div>다이어트</div>
@@ -54,38 +48,32 @@
     </div>
 </section>
 
-<!-- ✅ 4. 추천 트레이너 -->
 <section class="trainer">
     <h2>추천 트레이너</h2>
-
     <div class="trainer-list">
         <div class="card">
-            <img src="/fitLink/assets/images/sample_trainer.jpg">
+            <img src="/fitLink/assets/images/sample_trainer.jpg" alt="트레이너">
             <h3>홍길동 트레이너</h3>
             <p>다이어트 전문</p>
         </div>
-
         <div class="card">
-            <img src="/fitLink/assets/images/sample_trainer.jpg">
+            <img src="/fitLink/assets/images/sample_trainer.jpg" alt="트레이너">
             <h3>김철수 트레이너</h3>
             <p>체형교정 전문</p>
         </div>
     </div>
 </section>
 
-<!-- ✅ 5. 후기 -->
 <section class="review">
     <h2>회원 후기</h2>
-
     <div class="review-list">
         <div>"진짜 효과 봤어요!"</div>
         <div>"트레이너 매칭이 너무 편함"</div>
     </div>
 </section>
 
-<!-- ✅ 6. 푸터 -->
 <footer class="footer">
-    <p>© FitLink</p>
+    <p>© 2026 FitLink. All rights reserved.</p>
 </footer>
 
 </body>

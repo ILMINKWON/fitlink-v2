@@ -4,162 +4,161 @@ body {
     background: #f5f5f5;
 }
 
-/* 전체 중앙 정렬 */
 .register-page {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    min-height: 100vh;
+    padding: 40px 20px;
 }
 
-/* 폼 */
 .register-form {
-    width: 90%;
-    max-width: 400px;
+    width: 100%;
+    max-width: 420px;
     background: #fff;
-    padding: 30px;
-    border-radius: 12px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    padding: 36px 32px;
+    border-radius: 16px;
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.1);
 }
 
-/* 제목 */
 .register-form h2 {
     text-align: center;
-    margin-bottom: 20px;
+    margin-bottom: 24px;
+    font-size: 22px;
+    font-weight: 700;
+    color: #1a1a2e;
 }
 
-/* 입력창 */
-.register-form input {
+/* form-group */
+.form-group {
+    margin-bottom: 14px;
+}
+
+/* 인풋 공통 */
+.register-form input,
+.register-form select {
     width: 100%;
     padding: 14px;
-    margin-bottom: 12px;
     border: 1px solid #ddd;
     border-radius: 8px;
-    font-size: 16px;
+    font-size: 15px;
+    font-family: inherit;
+    box-sizing: border-box;
+    background: #fff;
+    transition: border-color 0.2s;
 }
 
-/* 버튼 */
-.register-form button {
+.register-form input:focus,
+.register-form select:focus {
+    outline: none;
+    border-color: #5f51fa;
+}
+
+.register-form select {
+    appearance: none;
+    cursor: pointer;
+}
+
+/* 체크박스는 인풋 공통 스타일 제외 */
+.register-form input[type="checkbox"] {
+    width: auto;
+    padding: 0;
+    border: none;
+    margin-right: 5px;
+}
+
+/* 제출 버튼 */
+.register-form > button[type="submit"] {
     width: 100%;
-    padding: 14px;
+    padding: 15px;
     background: #5f51fa;
     color: #fff;
     border: none;
     border-radius: 8px;
     font-size: 16px;
+    font-weight: 600;
     cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 6px;
 }
 
-/* 버튼 hover */
-.register-form button:hover {
+.register-form > button[type="submit"]:hover {
     background: #4a3fd1;
 }
 
-.input-group {
-  display: flex;
-  gap: 8px;
+/* 휴대폰 + 본인인증 버튼 */
+.phone-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
-.input-group input {
-  height: 48px;
+.phone-group input {
+    flex: 1;
 }
 
-.input-group button {
-  width: auto;
-  white-space: nowrap; /* 글자 줄바꿈 방지 */
+.cert-btn {
+    flex-shrink: 0;
+    width: auto !important;
+    height: 48px;
+    padding: 0 16px;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 8px;
+    background: #5f51fa;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s;
+    box-sizing: border-box;
 }
 
-.id-msg {
-  display: block;
-  font-size: 13px;
-  margin-top: -8px;
-  margin-bottom: 10px;
+.cert-btn:hover {
+    background: #4a3fd1;
 }
 
-.id-msg.success {
-  color: green;
-}
-
-.id-msg.error {
-  color: red;
-}
-
+/* 유효성 메시지 */
+.id-msg,
 .pw-msg,
 .pw-confirm-msg {
-  display: block;
-  font-size: 13px;
-  margin-top: -8px;
-  margin-bottom: 10px;
+    display: block;
+    font-size: 12px;
+    margin-top: 4px;
 }
 
-.success {
-  color: green;
-}
+.success { color: #16a34a; }
+.error   { color: #dc2626; }
 
-.error {
-  color: red;
-}
-
-.register-form select {
-    width: 100%;
-    padding: 14px;
-    margin-bottom: 12px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    font-size: 16px;
-    background: #fff;
+/* 관심 카테고리 */
+.form-group > label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: #444;
+    margin-bottom: 10px;
 }
 
 .checkbox-group {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 12px;
+    gap: 8px;
+    margin-bottom: 4px;
 }
 
 .checkbox-group label {
     font-size: 14px;
-    background: #f1f1f1;
-    padding: 8px 12px;
-    border-radius: 6px;
+    background: #f4f3ff;
+    color: #5f51fa;
+    padding: 8px 14px;
+    border-radius: 50px;
     cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    display: flex;
+    align-items: center;
 }
 
-.checkbox-group input {
-    margin-right: 5px;
-}
-
-.register-form select {
-    appearance: none;
-}
-
-.phone-group {
-    position: relative;
-}
-
-.phone-group input {
-    width: 100%;
-    padding: 14px;
-    padding-right: 90px;
-    height: 48px;
-    box-sizing: border-box;
-}
-
-.cert-btn {
-    position: absolute;
-    right: 10px;
-    top: 50%;
-    transform: translateY(-50%);
-
-    height: 32px;
-    padding: 0 12px;
-    font-size: 12px;
-
-    border-radius: 6px;
-    background: #6b5cff;
+.checkbox-group label:has(input:checked) {
+    background: #5f51fa;
     color: #fff;
-    border: none;
-    cursor: pointer;
-
-    width: auto !important;
 }

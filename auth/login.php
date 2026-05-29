@@ -1,9 +1,12 @@
 <?php
-session_start();
+require_once __DIR__ . '/../config/common.php';
 require_once __DIR__ . '/../config/db.php';
 
-$title = "FitLink 로그인";
-$error = $_GET['error'] ?? '';
+$REST_API_KEY = $env['KAKAO_REST_API_KEY'];
+$redirect_uri = $env['KAKAO_REDIRECT_URI'];
+
+$kakaoURL = "https://kauth.kakao.com/oauth/authorize?client_id={$REST_API_KEY}&redirect_uri={$redirect_uri}&response_type=code";
+
 ?>
 
 <!DOCTYPE html>
@@ -16,7 +19,6 @@ $error = $_GET['error'] ?? '';
 
 <div class="login-page">
 
-    
     <button id="toggleBtn" class="toggle-btn">☰</button>
 
     <div class="login-left" id="toggleArea">
@@ -26,6 +28,8 @@ $error = $_GET['error'] ?? '';
             <img src="/fitLink/assets/images/logo.png" class="logo">
             <h2>트레이너와 회원을 연결하는</h2>
             <h2>프리미엄 PT 예약 플랫폼</h2>
+            <h2>소중한 나의 건강,돈,시간들을</h2>
+            <h2>이제는 증명된 사람에게 받으세요.</h2>
         </div>
     </div>
 
@@ -51,10 +55,11 @@ $error = $_GET['error'] ?? '';
             </div>
             <div class="social-login" style="text-align: center; margin-top: 20px;">
                 <div class="social-icons">
-                    <a href="#" class="kakao-btn">
+                    <a href="<?= $kakaoURL ?>" class="kakao-btn">
                         <img src="/fitLink/assets/images/kakao.png" alt="카카오 로그인">
                     </a>
                 </div>
+            </div>
         </div>
     </div>
 
